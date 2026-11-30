@@ -56,7 +56,7 @@ namespace TargetClearCS
                 DisplayState(Targets, NumbersAllowed, Score);
                 Console.Write("Enter an expression or enter EXIT to quit: ");
                 UserInput = Console.ReadLine();
-                if (UserInput == "EXIT") Environment.Exit(0);
+                if (UserInput == "QUIT") Environment.Exit(0);
                 Console.WriteLine();
                 if (CheckIfUserInputValid(UserInput))
                 {
