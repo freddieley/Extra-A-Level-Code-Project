@@ -332,6 +332,7 @@ namespace TargetClearCS
         
         static bool CheckIfUserInputValid(string UserInput)
         {
+            if (Regex.IsMatch(UserInput, @"[\+\-\*\/]+[0]")) { Console.WriteLine("Cannot divide by zero"); return false; }
             return Regex.IsMatch(UserInput, @"^([0-9]+[\+\-\*\/])+[0-9]+$");
         }
         
