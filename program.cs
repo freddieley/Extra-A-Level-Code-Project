@@ -54,33 +54,50 @@ namespace TargetClearCS
             while (!GameOver)
             {
                 DisplayState(Targets, NumbersAllowed, Score);
-                Console.Write("Enter an expression: ");
+                Console.Write("Enter an expression or enter MOVE to push back the targets: ");
                 UserInput = Console.ReadLine();
-                Console.WriteLine();
-                if (CheckIfUserInputValid(UserInput))
-                {
-                    UserInputInRPN = ConvertToRPN(UserInput);
-                    if (CheckNumbersUsedAreAllInNumbersAllowed(NumbersAllowed, UserInputInRPN, MaxNumber))
-                    {
-                        if (CheckIfUserInputEvaluationIsATarget(Targets, UserInputInRPN, ref Score))
+                switch (UserInput) {
+                    
+                    default:
+                        Console.WriteLine();
+                        if (CheckIfUserInputValid(UserInput))
                         {
-                            RemoveNumbersUsed(UserInput, MaxNumber, NumbersAllowed);
-                            NumbersAllowed = FillNumbers(NumbersAllowed, TrainingGame, MaxNumber);
+                            UserInputInRPN = ConvertToRPN(UserInput);
+                            if (CheckNumbersUsedAreAllInNumbersAllowed(NumbersAllowed, UserInputInRPN, MaxNumber))
+                            {
+                                if (CheckIfUserInputEvaluationIsATarget(Targets, UserInputInRPN, ref Score))
+                                {
+                                    RemoveNumbersUsed(UserInput, MaxNumber, NumbersAllowed);
+                                    NumbersAllowed = FillNumbers(NumbersAllowed, TrainingGame, MaxNumber);
+                                }
+                            }
                         }
-                    }
-                }
-                Score--;
-                if (Targets[0] != -1)
-                {
-                    GameOver = true;
-                }
-                else
-                {
-                    UpdateTargets(Targets, TrainingGame, MaxTarget);
-                }
+                        Score--;
+                        if (Targets[0] != -1)
+                        {
+                            GameOver = true;
+                        }
+                        else
+                        {
+                            UpdateTargets(Targets, TrainingGame, MaxTarget);
+                        }
+                        break;
+
+                    case "MOVE":
+                        if (Score >= 2)
+                        {
+                            score -= 2;
+                            PushBackTargets(Targets);   
+                        }
+                        break;
             }
             Console.WriteLine("Game over!");
             DisplayScore(Score);
+        }
+
+        static void PushBackTargets(List<int> Targets)
+        {
+            Targets = [-1].append(Targets);
         }
         
         static bool CheckIfUserInputEvaluationIsATarget(List<int> Targets, List<string> UserInputInRPN, ref int Score)
