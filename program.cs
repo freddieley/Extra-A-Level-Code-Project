@@ -62,7 +62,7 @@ namespace TargetClearCS
                     UserInputInRPN = ConvertToRPN(UserInput);
                     if (CheckNumbersUsedAreAllInNumbersAllowed(NumbersAllowed, UserInputInRPN, MaxNumber))
                     {
-                        if (CheckIfUserInputEvaluationIsATarget(Targets, UserInputInRPN, ref Score))
+                        if (CheckIfUserInputEvaluationIsATarget(Targets, UserInputInRPN, UserInput, ref Score))
                         {
                             RemoveNumbersUsed(UserInput, MaxNumber, NumbersAllowed);
                             NumbersAllowed = FillNumbers(NumbersAllowed, TrainingGame, MaxNumber);
@@ -83,7 +83,7 @@ namespace TargetClearCS
             DisplayScore(Score);
         }
         
-        static bool CheckIfUserInputEvaluationIsATarget(List<int> Targets, List<string> UserInputInRPN, ref int Score)
+        static bool CheckIfUserInputEvaluationIsATarget(List<int> Targets, List<string> UserInputInRPN, string UserInput, ref int Score)
         {
             int UserInputEvaluation = EvaluateRPN(UserInputInRPN);
             bool UserInputEvaluationIsATarget = false;
@@ -98,6 +98,8 @@ namespace TargetClearCS
                         UserInputEvaluationIsATarget = true;
                     }
                 }
+                int count = UserInput.Count(c => c == '/' || c == '*' || c == '+' || c == '-');
+                Score += 2*count;
             }
             return UserInputEvaluationIsATarget;
         }
