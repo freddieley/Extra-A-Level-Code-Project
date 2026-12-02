@@ -119,8 +119,7 @@ namespace TargetClearCS
         
         static void UpdateTargets(List<int> Targets, bool TrainingGame, int MaxTarget)
         {
-            List<int> newTargets = Targets.Skip(1);
-            Targets.RemoveAt(Targets.Count - 1);
+            Targets.RemoveAt(0);
             if (TrainingGame)
             {
                 Targets.Add(Targets[Targets.Count - 1]);
