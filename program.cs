@@ -24,7 +24,7 @@ namespace TargetClearCS
             int MaxNumber;
             bool TrainingGame;
             Console.Write("Enter y to play the training game, anything else to play a random game: ");
-            string Choice = Console.ReadLine().ToLower();
+            string Choice = Console.ReadLine().ToLower() ?? String.Empty;
             Console.WriteLine();
             if (Choice == "y")
             {
@@ -54,8 +54,8 @@ namespace TargetClearCS
             while (!GameOver)
             {
                 DisplayState(Targets, NumbersAllowed, Score);
-                Console.Write("Enter an expression or enter EXIT to quit: ");
-                UserInput = Console.ReadLine();
+                Console.Write("Enter an expression or enter QUIT to quit: ");
+                UserInput = Console.ReadLine() ?? String.Empty;
                 if (UserInput == "QUIT") Environment.Exit(0);
                 Console.WriteLine();
                 if (CheckIfUserInputValid(UserInput))
