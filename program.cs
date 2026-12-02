@@ -68,6 +68,9 @@ namespace TargetClearCS
                             NumbersAllowed = FillNumbers(NumbersAllowed, TrainingGame, MaxNumber);
                         }
                     }
+                } else
+                {
+                    Console.WriteLine("Your expression is invalid");
                 }
                 Score--;
                 if (Targets[0] != -1)
@@ -136,11 +139,7 @@ namespace TargetClearCS
         
         static bool CheckNumbersUsedAreAllInNumbersAllowed(List<int> NumbersAllowed, List<string> UserInputInRPN, int MaxNumber)
         {
-            List<int> Temp = new List<int>();
-            foreach (int Item in NumbersAllowed)
-            {
-                Temp.Add(Item);
-            }
+            List<int> Temp = [.. NumbersAllowed];
             foreach (string Item in UserInputInRPN)
             {
                 if (CheckValidNumber(Item, MaxNumber))
@@ -151,8 +150,12 @@ namespace TargetClearCS
                     }
                     else
                     {
+                        Console.WriteLine("Your expression doesn't evaluate to a valid number");
                         return false;
                     }
+                } else
+                {
+                    Console.WriteLine("Your expression evaluates to a value greater than is allowed");
                 }
             }
             return true;
