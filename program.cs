@@ -35,12 +35,30 @@ namespace TargetClearCS
             }
             else
             {
+                Console.WriteLine("What difficulty would you like?\n1.\tStandard\n2.\tEasy\n3.\tMedium\n4.\tHard");
+                int difficulty;
+                switch (Convert.ToInt32(Console.ReadLine()))
+                {
+                    case 2:
+                        difficulty = 1;
+                        break;
+                    case 3:
+                        difficulty = 2;
+                        break;
+                    case 4:
+                        difficulty = 4;
+                        break;
+                    default:
+                        difficulty = 0;
+                        break;
+                }
+
                 MaxNumber = 10;
                 MaxTarget = 50;
                 TrainingGame = false;
                 Targets = CreateTargets(MaxNumberOfTargets, MaxTarget);
             }
-            NumbersAllowed = FillNumbers(NumbersAllowed, TrainingGame, MaxNumber);
+            NumbersAllowed = FillNumbers(NumbersAllowed, TrainingGame, MaxNumber, difficulty);
             PlayGame(Targets, NumbersAllowed, TrainingGame, MaxTarget, MaxNumber);
             Console.ReadLine();
         }
@@ -65,7 +83,7 @@ namespace TargetClearCS
                         if (CheckIfUserInputEvaluationIsATarget(Targets, UserInputInRPN, ref Score))
                         {
                             RemoveNumbersUsed(UserInput, MaxNumber, NumbersAllowed);
-                            NumbersAllowed = FillNumbers(NumbersAllowed, TrainingGame, MaxNumber);
+                            NumbersAllowed = FillNumbers(NumbersAllowed, TrainingGame, MaxNumber, 0);
                         }
                     }
                 }
@@ -359,7 +377,7 @@ namespace TargetClearCS
             return Targets;
         }
         
-        static List<int> FillNumbers(List<int> NumbersAllowed, bool TrainingGame, int MaxNumber)
+        static List<int> FillNumbers(List<int> NumbersAllowed, bool TrainingGame, int MaxNumber, int difficulty)
         {
             if (TrainingGame)
             {
@@ -367,9 +385,14 @@ namespace TargetClearCS
             }
             else
             {
-                while (NumbersAllowed.Count < 5)
+                List<int> largeNumbers = new() {25, 50, 75, 100};
+                while (NumbersAllowed.Count < (5 - difficulty))
                 {
                     NumbersAllowed.Add(GetNumber(MaxNumber));
+                }
+                while (NumbersAllowed.Count < 5)
+                {
+                    NumbersAllowed.Add(largeNumbers[RGen.Next(4)]);
                 }
                 return NumbersAllowed;
             }
